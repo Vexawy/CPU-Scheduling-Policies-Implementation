@@ -2,8 +2,8 @@
 #include <vector>
 #include <string>
 #include <sstream>
-#include "basic.cpp"
-#include "advanced.cpp"
+#include <queue>
+#include <algorithm>
 using namespace std;
 
 struct stProcess
@@ -13,35 +13,33 @@ struct stProcess
     int ServiceTime;
     int Priority;
 };
-
 struct stPolicy
 {
     int Id;
     int Quantum;
 };
-
 vector<stProcess> vProcesses;
 vector<stPolicy> vPolicies;
-vector<vector<char>> vTimeline;
+vector<vector<char>> vTimeLine;
 vector<int> vFinishTimes;
 string Mode;
-int SimulationTime;
+int SimulationTimer;
+#include "basic.cpp"
+#include "advanced.cpp"
+
 
 
 void readInput()
 {
     string Line;
-    getline(cin,Line);
-    if(Line=="stats"||Line=="trace")
-    Mode = Line;
-    else
-    return;
     vector<string>vString;
     stPolicy Policy;
     stProcess Process;
+    string Buffer;
+    getline(cin,Line);
+    Mode = Line;
     getline(cin,Line);
     stringstream Stream(Line);
-    string Buffer;
     while(getline(Stream,Buffer,','))
     {
         vString.push_back(Buffer);
@@ -62,7 +60,7 @@ void readInput()
     }
     vString.clear();
     getline(cin,Line);
-    SimulationTime = stoi(Line);
+    SimulationTimer = stoi(Line);
     getline(cin,Line);
     int NumberOfProcesses = stoi(Line);
     bool AgingPolicyFlag = false;
@@ -98,6 +96,7 @@ void readInput()
 
 void printTrace()
 {
+
 }
 
 void printStats()
